@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <h1>TS Web</h1>
+    <p>Discord + YouTube style community app</p>
+    <div class="auth-box">
+      <input id="username" placeholder="Username" />
+      <input id="password" type="password" placeholder="Password" />
+      <select id="role">
+        <option value="normal">normal</option>
+        <option value="member">member</option>
+        <option value="admin">admin</option>
+      </select>
+      <div class="row">
+        <button id="registerBtn">Register</button>
+        <button id="loginBtn">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <aside class="sidebar">
+      <div class="brand">TS Web</div>
+      <button data-view="chat">Global Chat</button>
+      <button data-view="private">Private Chat</button>
+      <button data-view="shorts">Shorts</button>
+      <button data-view="streams">Streams</button>
+      <button data-view="profile">Profile</button>
+      <button data-view="call">Video Call</button>
+      <button id="themeToggle">Dark/Light</button>
+      <div id="adminTools" class="hidden">
+        <label>Brand Color <input id="brandColor" type="color" value="#6d5dfc" /></label>
+        <button id="saveColor">Save</button>
+      </div>
+      <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="content">
+      <header>
+        <h2 id="viewTitle">Global Chat</h2>
+        <span id="meBadge"></span>
+      </header>
+
+      <section id="chat" class="view active">
+        <div id="onlineUsers"></div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <input id="chatInput" placeholder="Type message" />
+          <input id="chatFile" type="file" />
+          <button>Send</button>
+        </form>
+        <div class="row">
+          <button id="recVoice">Record Voice</button>
+          <button id="stopVoice">Stop & Send</button>
+        </div>
+      </section>
+
+      <section id="private" class="view">
+        <input id="pmTo" placeholder="Send to username" />
+        <input id="pmText" placeholder="Private message" />
+        <button id="pmSend">Send Private</button>
+        <div id="pmBox" class="messages"></div>
+      </section>
+
+      <section id="shorts" class="view">
+        <form id="shortForm" class="composer" enctype="multipart/form-data">
+          <input id="shortCaption" placeholder="Caption" />
+          <input id="shortVideo" type="file" accept="video/*" />
+          <button>Upload Short</button>
+        </form>
+        <div id="shortFeed" class="short-feed"></div>
+      </section>
+
+      <section id="streams" class="view">
+        <input id="streamTitle" placeholder="Stream title" />
+        <button id="createStream">Create Stream</button>
+        <div id="streamList"></div>
+        <hr/>
+        <input id="streamId" placeholder="Stream ID" />
+        <input id="streamMsg" placeholder="Live chat message" />
+        <button id="streamSend">Send Live Chat</button>
+        <div id="streamChat" class="messages"></div>
+      </section>
+
+      <section id="profile" class="view">
+        <form id="profileForm" enctype="multipart/form-data">
+          <input id="bio" placeholder="Bio" />
+          <input id="avatar" type="file" accept="image/*" />
+          <button>Update Profile</button>
+        </form>
+        <h3>Users</h3>
+        <div id="users"></div>
+      </section>
+
+      <section id="call" class="view">
+        <input id="callTo" placeholder="Call username" />
+        <button id="startCall">Start Call</button>
+        <div class="videos">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
